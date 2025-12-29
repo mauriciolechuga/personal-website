@@ -1,0 +1,509 @@
+
+import React, { useState, useEffect } from 'react';
+import {
+  Briefcase,
+  Code,
+  BarChart,
+  Mail,
+  MapPin,
+  ExternalLink,
+  ChevronRight,
+  Github,
+  Linkedin,
+  Menu,
+  X,
+  FileText,
+  Terminal,
+  Cpu,
+  Download,
+  Sun,
+  Moon,
+  ArrowUp
+} from 'lucide-react';
+// Explicitly import Variants to fix type mismatch errors
+import { motion, AnimatePresence, Variants } from 'framer-motion';
+import { EXPERIENCE, SKILLS, EDUCATION } from './constants';
+
+// Fixed sectionVariants by explicitly typing it as Variants and casting the ease array to a tuple
+const sectionVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      delay: 0.1,
+      ease: [0.16, 1, 0.3, 1] as [number, number, number, number] // Cast to tuple for cubic-bezier
+    }
+  }
+};
+
+// Fixed containerVariants by explicitly typing it as Variants
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2
+    }
+  }
+};
+
+// Fixed cardVariants by explicitly typing it as Variants and casting the ease array to a tuple
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }
+  }
+};
+
+const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, toggleTheme }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const links = [
+    { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Education', href: '#education' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-neutral-200/50 dark:border-neutral-800/50 transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#" className="font-bold text-lg tracking-tight hover:text-blue-600 dark:hover:text-blue-400 transition-colors dark:text-white">
+          Mauricio Lechuga
+        </a>
+
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center space-x-8">
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
+
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white"
+            aria-label="Toggle Theme"
+          >
+            <AnimatePresence mode="wait">
+              {theme === 'light' ? (
+                <motion.div key="moon" initial={{ opacity: 0, rotate: -20 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 20 }} transition={{ duration: 0.2 }}>
+                  <Moon size={20} />
+                </motion.div>
+              ) : (
+                <motion.div key="sun" initial={{ opacity: 0, rotate: -20 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 20 }} transition={{ duration: 0.2 }}>
+                  <Sun size={20} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </button>
+
+          <a
+            href="mailto:mauriciolechuga@gmail.com"
+            className="bg-black dark:bg-white dark:text-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-sm"
+          >
+            Hire Me
+          </a>
+        </div>
+
+        {/* Mobile Toggle */}
+        <div className="flex items-center space-x-4 md:hidden">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white"
+          >
+            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+          <button className="dark:text-white" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 px-6 py-8 flex flex-col space-y-4 overflow-hidden"
+          >
+            {links.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-lg font-medium text-neutral-800 dark:text-neutral-200"
+              >
+                {link.name}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+};
+
+const Hero: React.FC = () => {
+  return (
+    <section id="about" className="pt-32 pb-20 md:pt-48 md:pb-32 px-6">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={sectionVariants}
+          className="max-w-3xl"
+        >
+          <div className="inline-flex items-center space-x-2 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-semibold mb-6 border border-blue-100 dark:border-blue-800/50">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            <span>Available for new opportunities in Canada</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1] dark:text-white">
+            Bridging the gap between <span className="text-blue-600 dark:text-blue-400">technology</span> and <span className="text-neutral-400 dark:text-neutral-500">execution.</span>
+          </h1>
+          <p className="text-xl text-neutral-600 dark:text-neutral-400 mb-10 leading-relaxed">
+            I'm Mauricio, a Digital Project Manager with 15+ years of experience leading cross-functional teams and digital initiatives.
+            Blending a strong technical foundation in computer programming with strategic Agile methodologies to deliver results on time and within scope.
+          </p>
+          <div className="flex flex-wrap gap-4 items-center">
+            <a
+              href="#experience"
+              className="bg-black dark:bg-white dark:text-black text-white px-8 py-4 rounded-xl font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all shadow-lg hover:shadow-xl flex items-center space-x-2"
+            >
+              <span>View Experience</span>
+              <ChevronRight size={18} />
+            </a>
+            <div className="flex items-center space-x-6 px-4">
+              <a href="https://linkedin.com/in/mlechuga" target="_blank" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors" title="LinkedIn">
+                <Linkedin size={24} />
+              </a>
+              <a href="mailto:mauriciolechuga@gmail.com" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors" title="Email">
+                <Mail size={24} />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <a
+              href="resume.pdf"
+              download="Mauricio_Lechuga_Resume.pdf"
+              className="inline-flex items-center space-x-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-6 py-3.5 rounded-xl font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-all shadow-sm hover:shadow-md"
+            >
+              <Download size={20} className="text-blue-600 dark:text-blue-400" />
+              <span>Download Resume (PDF)</span>
+            </a>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+const SkillCard: React.FC<{ category: string, skills: string[] }> = ({ category, skills }) => (
+  <motion.div
+    variants={cardVariants}
+    className="p-8 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 shadow-sm hover:shadow-md transition-all group"
+  >
+    <div className="flex items-center space-x-3 mb-6">
+      <div className="text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform origin-center">
+        {category === 'Project & Workflow' && <Briefcase size={24} />}
+        {category === 'Data & Analytics' && <BarChart size={24} />}
+        {category === 'Technical Foundation' && <Code size={24} />}
+        {category === 'Cloud & Collaboration' && <Cpu size={24} />}
+      </div>
+      <h3 className="text-lg font-bold dark:text-white">{category}</h3>
+    </div>
+    <div className="flex flex-wrap gap-2">
+      {skills.map(skill => (
+        <span key={skill} className="px-3 py-1.5 bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 text-sm rounded-lg border border-neutral-100 dark:border-neutral-700">
+          {skill}
+        </span>
+      ))}
+    </div>
+  </motion.div>
+);
+
+const ExperienceItem: React.FC<{ item: typeof EXPERIENCE[0] }> = ({ item }) => (
+  <div className="relative pl-8 md:pl-0">
+    {/* Timeline vertical bar */}
+    <div className="hidden md:block absolute left-1/2 -ml-px w-0.5 h-full bg-neutral-200 dark:bg-neutral-800"></div>
+
+    <div className={`flex flex-col md:flex-row md:items-start mb-12 group last:mb-0`}>
+      {/* Date component */}
+      <div className="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+        <span className="text-sm font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">{item.period}</span>
+      </div>
+
+      {/* dot */}
+      <div className="absolute left-0 md:left-1/2 md:-ml-2 w-4 h-4 rounded-full bg-white dark:bg-neutral-950 border-4 border-blue-600 dark:border-blue-500 z-10"></div>
+
+      {/* Content component */}
+      <div className="md:w-1/2 md:pl-12">
+        <div className="p-8 bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-3xl shadow-sm group-hover:shadow-md transition-all">
+          <h3 className="text-xl font-bold mb-1 dark:text-white">{item.role}</h3>
+          <div className="text-blue-600 dark:text-blue-400 font-medium mb-3">{item.company}</div>
+          <p className="text-neutral-500 dark:text-neutral-400 text-sm mb-6 leading-relaxed">
+            {item.description}
+          </p>
+          <ul className="space-y-3">
+            {item.achievements.map((achievement, idx) => (
+              <li key={idx} className="flex items-start text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                <span className="text-blue-500 dark:text-blue-400 mr-2 mt-1 flex-shrink-0">•</span>
+                {achievement}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const BackToTop: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.pageYOffset > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener('scroll', toggleVisibility);
+    return () => window.removeEventListener('scroll', toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: 20 }}
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 z-40 p-4 rounded-full bg-blue-600 dark:bg-blue-500 text-white shadow-2xl hover:bg-blue-700 dark:hover:bg-blue-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+          aria-label="Back to top"
+        >
+          <ArrowUp size={24} strokeWidth={2.5} />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+};
+
+const App: React.FC = () => {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('theme');
+      if (saved) return saved as 'light' | 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
+  return (
+    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+      <Nav theme={theme} toggleTheme={toggleTheme} />
+
+      <main>
+        <Hero />
+
+        {/* Summary Stats / Identity */}
+        <section className="py-16 md:py-20 bg-neutral-900 dark:bg-neutral-900 border-y border-neutral-800 text-white">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+              <div>
+                <div className="text-4xl font-bold mb-2">15+</div>
+                <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">Years Experience</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">25%</div>
+                <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">Efficiency Boost</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">Agile</div>
+                <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">Focused Delivery</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Experience Section */}
+        <section id="experience" className="py-20 md:py-28 px-6 overflow-hidden">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-120px" }}
+            variants={sectionVariants}
+            className="max-w-6xl mx-auto"
+          >
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+              <div>
+                <h2 className="text-4xl font-bold mb-4 tracking-tight dark:text-white">Professional Experience</h2>
+                <p className="text-neutral-500 dark:text-neutral-400 max-w-lg">A track record of managing cross-functional teams and complex digital transformations.</p>
+              </div>
+            </div>
+
+            <div className="relative mt-20">
+              {EXPERIENCE.map((exp) => (
+                <ExperienceItem key={exp.id} item={exp} />
+              ))}
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Skills Section */}
+        <section id="skills" className="py-20 md:py-28 px-6 bg-white dark:bg-neutral-900/50 overflow-hidden transition-colors duration-300">
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-120px" }}
+              variants={sectionVariants}
+            >
+              <h2 className="text-4xl font-bold mb-16 tracking-tight text-center dark:text-white">Technical & Strategic Toolkit</h2>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={containerVariants}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            >
+              {SKILLS.map((skillGroup) => (
+                <SkillCard key={skillGroup.category} {...skillGroup} />
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Education Section */}
+        <section id="education" className="py-20 md:py-28 px-6 bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-120px" }}
+            variants={sectionVariants}
+            className="max-w-4xl mx-auto"
+          >
+            <h2 className="text-4xl font-bold mb-12 tracking-tight dark:text-white">Education</h2>
+            <div className="space-y-6">
+              {EDUCATION.map((edu, index) => (
+                <div key={index} className="p-8 md:p-12 bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-[2.5rem] shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center group transition-colors duration-300">
+                  <div>
+                    <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 mb-2">
+                      <FileText size={20} />
+                      <span className="font-semibold">{edu.school}</span>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2 dark:text-white">{edu.degree}</h3>
+                    <div className="flex items-center text-neutral-500 dark:text-neutral-400 text-sm space-x-4">
+                      <span className="flex items-center"><MapPin size={14} className="mr-1" /> {edu.location}</span>
+                      <span className="w-1 h-1 bg-neutral-300 dark:bg-neutral-700 rounded-full"></span>
+                      <span>{edu.period}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="pt-20 pb-32 md:pt-24 md:pb-40 px-6 bg-white dark:bg-neutral-900/30 transition-colors duration-300">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-120px" }}
+            variants={sectionVariants}
+            className="max-w-6xl mx-auto"
+          >
+            <div className="bg-blue-600 dark:bg-blue-700 rounded-[3rem] p-12 md:p-24 text-center text-white relative overflow-hidden shadow-2xl">
+              {/* Background abstract element */}
+              <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-blue-500 rounded-full blur-3xl opacity-50"></div>
+              <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-700 dark:bg-blue-800 rounded-full blur-3xl opacity-50"></div>
+
+              <div className="relative z-10">
+                <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight">Let's build something <br /> exceptional together.</h2>
+                <p className="text-blue-100 dark:text-blue-200 text-lg mb-12 max-w-xl mx-auto">
+                  I'm currently based in Toronto and open to roles in Project Management, Business Analysis, or Digital Strategy.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                  <a
+                    href="mailto:mauriciolechuga@gmail.com"
+                    className="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold hover:bg-neutral-100 transition-all flex items-center space-x-2"
+                  >
+                    <Mail size={20} />
+                    <span>Get in Touch</span>
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/mlechuga"
+                    target="_blank"
+                    className="border border-blue-400 text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-500 transition-all flex items-center space-x-2"
+                  >
+                    <Linkedin size={20} />
+                    <span>LinkedIn Profile</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+      </main>
+
+      <BackToTop />
+
+      <footer className="py-12 border-t border-neutral-100 dark:border-neutral-900 px-6 transition-colors duration-300">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="text-neutral-500 dark:text-neutral-500 text-sm">
+            © {new Date().getFullYear()} Mauricio Lechuga. All rights reserved.
+          </div>
+          <div className="flex space-x-8 text-sm font-medium">
+            <a href="#about" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">About</a>
+            <a href="#experience" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">Experience</a>
+            <a href="#skills" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">Skills</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
