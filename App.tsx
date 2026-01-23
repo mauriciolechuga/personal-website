@@ -201,7 +201,7 @@ const Hero: React.FC = () => {
           <div className="mt-8">
             <a
               href="resume.pdf"
-              download="Mauricio_Lechuga_Resume.pdf"
+              download="Mauricio_Lechuga-Project_Manager-Resume.pdf"
               className="inline-flex items-center space-x-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-6 py-3.5 rounded-xl font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-all shadow-sm hover:shadow-md"
             >
               <Download size={20} className="text-blue-600 dark:text-blue-400" />
