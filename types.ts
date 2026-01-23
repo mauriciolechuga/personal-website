@@ -20,3 +20,4 @@ export interface Education {
   period: string;
   // gpa: string;
 }
+

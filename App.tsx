@@ -18,7 +18,8 @@ import {
   Download,
   Sun,
   Moon,
-  ArrowUp
+  ArrowUp,
+  Users
 } from 'lucide-react';
 // Explicitly import Variants to fix type mismatch errors
 import { motion, AnimatePresence, Variants } from 'framer-motion';
@@ -224,6 +225,7 @@ const SkillCard: React.FC<{ category: string, skills: string[] }> = ({ category,
         {category === 'Data & Analytics' && <BarChart size={24} />}
         {category === 'Technical Foundation' && <Code size={24} />}
         {category === 'Cloud & Collaboration' && <Cpu size={24} />}
+        {category === 'Customer Success' && <Users size={24} />}
       </div>
       <h3 className="text-lg font-bold dark:text-white">{category}</h3>
     </div>
@@ -375,7 +377,7 @@ const App: React.FC = () => {
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
               <div>
-                <h2 className="text-4xl font-bold mb-4 tracking-tight dark:text-white">Professional Experience</h2>
+                <h2 className="text-4xl font-bold mb-4 tracking-tight dark:text-white">Experience</h2>
                 <p className="text-neutral-500 dark:text-neutral-400 max-w-lg">A track record of managing cross-functional teams and complex digital transformations.</p>
               </div>
             </div>
@@ -397,7 +399,7 @@ const App: React.FC = () => {
               viewport={{ once: true, margin: "-120px" }}
               variants={sectionVariants}
             >
-              <h2 className="text-4xl font-bold mb-16 tracking-tight text-center dark:text-white">Technical & Strategic Toolkit</h2>
+              <h2 className="text-4xl font-bold mb-16 tracking-tight text-center dark:text-white">Skills</h2>
             </motion.div>
 
             <motion.div
@@ -441,6 +443,7 @@ const App: React.FC = () => {
                   </div>
                 </div>
               ))}
+
             </div>
           </motion.div>
         </section>
@@ -460,7 +463,7 @@ const App: React.FC = () => {
               <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-700 dark:bg-blue-800 rounded-full blur-3xl opacity-50"></div>
 
               <div className="relative z-10">
-                <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight">Let's build something <br /> exceptional together.</h2>
+                <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight">Contact</h2>
                 <p className="text-blue-100 dark:text-blue-200 text-lg mb-12 max-w-xl mx-auto">
                   I'm currently based in Toronto and open to roles in Project Management, Business Analysis, or Digital Strategy.
                 </p>
@@ -489,15 +492,60 @@ const App: React.FC = () => {
 
       <BackToTop />
 
-      <footer className="py-12 border-t border-neutral-100 dark:border-neutral-900 px-6 transition-colors duration-300">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-neutral-500 dark:text-neutral-500 text-sm">
-            © {new Date().getFullYear()} Mauricio Lechuga. All rights reserved.
+      <footer className="py-12 md:py-16 border-t border-neutral-100 dark:border-neutral-900 bg-neutral-50/50 dark:bg-neutral-950 transition-colors duration-300">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col items-center text-center mb-12 md:mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-neutral-900 dark:text-white tracking-tight">
+              Mauricio Lechuga - Project Manager & Business Analyst based in Toronto, Canada
+            </h2>
+            <p className="text-lg text-neutral-600 dark:text-neutral-400">
+              Based in Toronto, ON | Open to roles across Canada
+            </p>
           </div>
-          <div className="flex space-x-8 text-sm font-medium">
-            <a href="#about" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">About</a>
-            <a href="#experience" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">Experience</a>
-            <a href="#skills" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">Skills</a>
+
+          <nav aria-label="Footer navigation" className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 md:mb-16 border-b border-neutral-200 dark:border-neutral-800 pb-12 md:pb-16">
+            <div className="flex flex-col items-center md:items-start text-center md:text-left">
+              <h3 className="text-sm font-semibold uppercase tracking-wider mb-6 text-neutral-900 dark:text-white">Professional Experience</h3>
+              <ul className="space-y-4">
+                <li><a href="#experience" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Project Management Experience</a></li>
+                <li><a href="#experience" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Business Analysis Portfolio</a></li>
+                <li><a href="#experience" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Digital Transformation Projects</a></li>
+              </ul>
+            </div>
+            <div className="flex flex-col items-center md:items-start text-center md:text-left">
+              <h3 className="text-sm font-semibold uppercase tracking-wider mb-6 text-neutral-900 dark:text-white">Skills & Expertise</h3>
+              <ul className="space-y-4">
+                <li><a href="#skills" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Agile & Scrum Skills</a></li>
+                <li><a href="#skills" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Technical & PM Tools</a></li>
+                <li><a href="#skills" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Customer Success Capabilities</a></li>
+              </ul>
+            </div>
+            <div className="flex flex-col items-center md:items-start text-center md:text-left">
+              <h3 className="text-sm font-semibold uppercase tracking-wider mb-6 text-neutral-900 dark:text-white">About & Contact</h3>
+              <ul className="space-y-4">
+                <li><a href="#about" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">About Mauricio</a></li>
+                <li><a href="#education" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Education & Certifications</a></li>
+                <li><a href="#contact" className="text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">Contact for PM Roles</a></li>
+              </ul>
+            </div>
+          </nav>
+
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="text-neutral-500 dark:text-neutral-500 text-sm">
+              © {new Date().getFullYear()} Mauricio Lechuga. All rights reserved.
+            </div>
+            <div className="flex items-center space-x-6">
+              <a href="https://linkedin.com/in/mlechuga" aria-label="LinkedIn Profile" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Linkedin size={20} />
+              </a>
+              <a href="mailto:mauriciolechuga@gmail.com" aria-label="Email Contact" className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors">
+                <Mail size={20} />
+              </a>
+              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-600 dark:text-neutral-300">
+                <MapPin size={12} />
+                <span>Toronto, Canada</span>
+              </span>
+            </div>
           </div>
         </div>
       </footer>
