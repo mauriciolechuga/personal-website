@@ -112,7 +112,7 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
             href="mailto:mauriciolechuga@gmail.com"
             className="bg-black dark:bg-white dark:text-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-sm"
           >
-            Hire Me
+            Open to Roles in Toronto
           </a>
         </div>
 
@@ -171,14 +171,13 @@ const Hero: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
             </span>
-            <span>Available for new opportunities in Canada</span>
+            <span>Open to PM, BA & Customer Success roles in Toronto</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1] dark:text-white">
-            Bridging the gap between <span className="text-blue-600 dark:text-blue-400">technology</span> and <span className="text-neutral-400 dark:text-neutral-500">execution.</span>
+            <span className="text-blue-600 dark:text-blue-400">Digital Project Manager</span> & Business Analyst delivering <span className="text-blue-600 dark:text-blue-400">SaaS</span> & digital transformations in Toronto
           </h1>
           <p className="text-xl text-neutral-600 dark:text-neutral-400 mb-10 leading-relaxed">
-            I'm Mauricio, a Digital Project Manager with 15+ years of experience leading cross-functional teams and digital initiatives.
-            Blending a strong technical foundation in computer programming with strategic Agile methodologies to deliver results on time and within scope.
+            I'm Mauricio, a Digital Project Manager empowering <span className="font-semibold text-neutral-800 dark:text-neutral-200">Agile teams</span> and <span className="font-semibold text-neutral-800 dark:text-neutral-200">stakeholders</span> with <span className="font-semibold text-neutral-800 dark:text-neutral-200">data-driven decisions</span>. Leveraging 15+ years in <span className="font-semibold text-neutral-800 dark:text-neutral-200">SaaS</span> and <span className="font-semibold text-neutral-800 dark:text-neutral-200">Scrum</span>, I streamline execution using <span className="font-semibold text-neutral-800 dark:text-neutral-200">Jira/Asana</span> to deliver business value.
           </p>
           <div className="flex flex-wrap gap-4 items-center">
             <a
