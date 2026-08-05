@@ -11,7 +11,8 @@ import {
   Menu,
   X,
   FileText,
-  Cpu,
+  Cloud,
+  ClipboardList,
   Download,
   Sun,
   Moon,
@@ -79,7 +80,7 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-neutral-200/50 dark:border-neutral-800/50 transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="font-bold text-lg tracking-tight hover:text-blue-600 dark:hover:text-blue-400 transition-colors dark:text-white">
+        <a href="#" className="font-bold text-lg tracking-tight hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950 dark:text-white">
           Mauricio Lechuga
         </a>
 
@@ -99,14 +100,14 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
             href="resume.pdf"
             download="Mauricio_Lechuga-Resume.pdf"
             aria-label="Download resume (PDF)"
-            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white"
+            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
           >
             <Download size={20} />
           </a>
 
           <button
             onClick={toggleTheme}
-            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white"
+            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
             aria-label="Toggle theme"
           >
             <AnimatePresence mode="wait">
@@ -124,7 +125,7 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
 
           <a
             href="mailto:mauriciolechuga@gmail.com"
-            className="bg-black dark:bg-white dark:text-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-sm"
+            className="bg-black dark:bg-white dark:text-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
           >
             Let's Connect
           </a>
@@ -136,19 +137,19 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
             href="resume.pdf"
             download="Mauricio_Lechuga-Resume.pdf"
             aria-label="Download resume (PDF)"
-            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white"
+            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
           >
             <Download size={20} />
           </a>
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white"
+            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
           >
             {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
           </button>
           <button
-            className="p-2.5 -m-2.5 dark:text-white"
+            className="p-2.5 -m-2.5 dark:text-white rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
@@ -158,13 +159,18 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
         </div>
       </div>
 
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-40 md:hidden"
-          onClick={() => setIsOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-black/40 md:hidden"
+            onClick={() => setIsOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -180,7 +186,7 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({ theme, togg
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-lg font-medium text-neutral-800 dark:text-neutral-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
+                className="text-lg font-medium text-neutral-800 dark:text-neutral-200 rounded-sm py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
               >
                 {link.name}
               </a>
@@ -225,26 +231,15 @@ const Hero: React.FC = () => {
           <div className="flex flex-wrap gap-4 items-center">
             <a
               href="#experience"
-              className="bg-black dark:bg-white dark:text-black text-white px-8 py-4 rounded-xl font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all shadow-lg hover:shadow-xl flex items-center space-x-2"
+              className="bg-black dark:bg-white dark:text-black text-white px-8 py-4 rounded-xl font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all shadow-lg hover:shadow-xl flex items-center space-x-2 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
             >
               <span>View Experience</span>
               <ChevronRight size={18} />
             </a>
-            <div className="flex items-center space-x-2 px-2">
-              <a href="https://linkedin.com/in/mlechuga" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn" className="p-2.5 rounded-full text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
-                <Linkedin size={24} />
-              </a>
-              <a href="mailto:mauriciolechuga@gmail.com" aria-label="Email Mauricio" title="Email" className="p-2.5 rounded-full text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
-                <Mail size={24} />
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-8">
             <a
               href="resume.pdf"
               download="Mauricio_Lechuga-Resume.pdf"
-              className="inline-flex items-center space-x-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-6 py-3.5 rounded-xl font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-all shadow-sm hover:shadow-md"
+              className="inline-flex items-center space-x-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-6 py-3.5 rounded-xl font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-all shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
             >
               <Download size={20} className="text-blue-600 dark:text-blue-400" />
               <span>Download Resume (PDF)</span>
@@ -273,7 +268,8 @@ const SkillCard: React.FC<{ category: string, skills: string[] }> = ({ category,
             {category === 'Project & Workflow' && <Briefcase size={24} />}
             {category === 'Data & Analytics' && <BarChart size={24} />}
             {category === 'Technical Foundation' && <Code size={24} />}
-            {category === 'Cloud & Collaboration' && <Cpu size={24} />}
+            {category === 'Business Analysis' && <ClipboardList size={24} />}
+            {category === 'Cloud & Collaboration' && <Cloud size={24} />}
             {category === 'Customer Success' && <Users size={24} />}
           </div>
           <h3 className="text-lg font-bold dark:text-white">{category}</h3>
@@ -302,6 +298,8 @@ const ExperienceItem: React.FC<{ item: typeof EXPERIENCE[0]; defaultExpanded?: b
   const isLong = item.achievements.length > EXPERIENCE_COLLAPSE_THRESHOLD;
   const visibleAchievements = expanded || !isLong ? item.achievements : item.achievements.slice(0, EXPERIENCE_COLLAPSE_THRESHOLD);
   const isCoreFit = item.id === 'ecommerce-assistant';
+  const isPivot = item.id === 'career-break';
+  const isHighlighted = isCoreFit || isPivot;
 
   return (
     <div className="relative pl-8 md:pl-0">
@@ -320,14 +318,21 @@ const ExperienceItem: React.FC<{ item: typeof EXPERIENCE[0]; defaultExpanded?: b
         {/* Content component */}
         <div className="md:w-1/2 md:pl-12">
           <div className={`p-8 bg-white dark:bg-neutral-900 rounded-3xl shadow-sm group-hover:shadow-md transition-all ${
-            isCoreFit
+            isHighlighted
               ? 'border-2 border-blue-100 dark:border-blue-900/50'
               : 'border border-neutral-100 dark:border-neutral-800'
           }`}>
-            <h3 className="text-xl font-bold mb-1 dark:text-white">{item.role}</h3>
+            <div className="flex items-start justify-between gap-4 mb-1">
+              <h3 className="text-xl font-bold dark:text-white">{item.role}</h3>
+              {isHighlighted && (
+                <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800/50">
+                  {isCoreFit ? 'Current Role' : 'Career Pivot'}
+                </span>
+              )}
+            </div>
             <div className="text-blue-600 dark:text-blue-400 font-medium mb-3">{item.company}</div>
             <span className={`inline-block text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded-full border mb-4 ${
-              isCoreFit
+              isHighlighted
                 ? 'text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 border-blue-100 dark:border-blue-800/50'
                 : 'text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-neutral-800/60 border-neutral-100 dark:border-neutral-800'
             }`}>
@@ -436,7 +441,7 @@ const App: React.FC = () => {
         {/* Summary Stats / Identity */}
         <section className="py-16 md:py-20 bg-neutral-900 dark:bg-neutral-900 border-y border-neutral-800 text-white">
           <div className="max-w-6xl mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-center max-w-2xl mx-auto">
               <div>
                 <div className="text-4xl font-bold mb-2">15+</div>
                 <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">Years Experience</div>
@@ -444,10 +449,6 @@ const App: React.FC = () => {
               <div>
                 <div className="text-4xl font-bold mb-2">25%</div>
                 <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">Efficiency Boost</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold mb-2">Agile</div>
-                <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">Focused Delivery</div>
               </div>
             </div>
           </div>
@@ -557,7 +558,7 @@ const App: React.FC = () => {
                 <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
                   <a
                     href="mailto:mauriciolechuga@gmail.com"
-                    className="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold hover:bg-neutral-100 transition-all flex items-center space-x-2"
+                    className="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold hover:bg-neutral-100 transition-all flex items-center space-x-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600 dark:focus:ring-offset-blue-700"
                   >
                     <Mail size={20} />
                     <span>Get in Touch</span>
@@ -566,7 +567,7 @@ const App: React.FC = () => {
                     href="https://linkedin.com/in/mlechuga"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-blue-400 text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-500 transition-all flex items-center space-x-2"
+                    className="border border-blue-400 text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-500 transition-all flex items-center space-x-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600 dark:focus:ring-offset-blue-700"
                   >
                     <Linkedin size={20} />
                     <span>LinkedIn Profile</span>
