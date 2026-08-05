@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import {
   Briefcase,
@@ -22,6 +23,14 @@ import {
 // Explicitly import Variants to fix type mismatch errors
 import { motion, AnimatePresence, MotionConfig, Variants } from "framer-motion";
 import { EXPERIENCE, SKILLS, EDUCATION } from "./constants";
+
+const NAV_LINKS = [
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+];
 
 // Fixed sectionVariants by explicitly typing it as Variants and casting the ease array to a tuple
 const sectionVariants: Variants = {
@@ -67,6 +76,7 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({
   toggleTheme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState(NAV_LINKS[0].href);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -75,13 +85,29 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({
     return () => window.removeEventListener("scroll", closeOnScroll);
   }, [isOpen]);
 
-  const links = [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
-    { name: "Education", href: "#education" },
-    { name: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    const sections = NAV_LINKS.map((link) =>
+      document.getElementById(link.href.slice(1))
+    ).filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length === 0) return;
+        const mostVisible = visible.reduce((a, b) =>
+          a.intersectionRatio > b.intersectionRatio ? a : b
+        );
+        setActiveHref(`#${mostVisible.target.id}`);
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const links = NAV_LINKS;
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-neutral-200/50 dark:border-neutral-800/50 transition-colors duration-300">
@@ -99,7 +125,12 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
+              aria-current={activeHref === link.href ? "location" : undefined}
+              className={`text-sm font-medium transition-colors rounded-sm border-b-2 pb-1 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950 ${
+                activeHref === link.href
+                  ? "text-black dark:text-white border-blue-600 dark:border-blue-400"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white border-transparent"
+              }`}
             >
               {link.name}
             </a>
@@ -153,7 +184,14 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({
         </div>
 
         {/* Mobile Toggle */}
-        <div className="flex items-center space-x-4 md:hidden">
+        <div className="flex items-center space-x-2 md:hidden">
+          <a
+            href="mailto:mauriciolechuga@gmail.com"
+            aria-label="Email Mauricio"
+            className="p-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:ring-offset-neutral-950"
+          >
+            <Mail size={20} />
+          </a>
           <a
             href="resume.pdf"
             download="Mauricio_Lechuga-Resume.pdf"
@@ -180,18 +218,21 @@ const Nav: React.FC<{ theme: string; toggleTheme: () => void }> = ({
         </div>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/40 md:hidden"
-            onClick={() => setIsOpen(false)}
-            aria-hidden="true"
-          />
-        )}
-      </AnimatePresence>
+      {createPortal(
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 bg-black/40 md:hidden"
+              onClick={() => setIsOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -304,9 +345,9 @@ const SkillCard: React.FC<{ category: string; skills: string[] }> = ({
           : "border border-neutral-100 dark:border-neutral-800"
       }`}
     >
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center space-x-3">
-          <div className="text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform origin-center">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 mb-6">
+        <div className="flex items-center space-x-3 min-w-0">
+          <div className="text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform origin-center shrink-0">
             {category === "Project & Workflow" && <Briefcase size={24} />}
             {category === "Data & Analytics" && <BarChart size={24} />}
             {category === "Technical Foundation" && <Code size={24} />}
@@ -314,10 +355,10 @@ const SkillCard: React.FC<{ category: string; skills: string[] }> = ({
             {category === "Cloud & Collaboration" && <Cloud size={24} />}
             {category === "Customer Success" && <Users size={24} />}
           </div>
-          <h3 className="text-lg font-bold dark:text-white">{category}</h3>
+          <h3 className="text-lg font-bold dark:text-white min-w-0">{category}</h3>
         </div>
         {isDifferentiator && (
-          <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800/50">
+          <span className="shrink-0 self-start whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800/50">
             Core Strength
           </span>
         )}
@@ -337,17 +378,22 @@ const SkillCard: React.FC<{ category: string; skills: string[] }> = ({
 };
 
 const EXPERIENCE_COLLAPSE_THRESHOLD = 3;
+// Earlier, off-positioning social-strategist roles collapse tighter by default —
+// same card/toggle device as every other entry, just less initial depth to skim past.
+const LEGACY_ROLE_COLLAPSE_THRESHOLD = 2;
+const LEGACY_ROLE_IDS = new Set(["huffpost", "blm-pm", "iwpr-consultant"]);
 
 const ExperienceItem: React.FC<{
   item: (typeof EXPERIENCE)[0];
   defaultExpanded?: boolean;
-}> = ({ item, defaultExpanded = false }) => {
+  collapseThreshold?: number;
+}> = ({ item, defaultExpanded = false, collapseThreshold = EXPERIENCE_COLLAPSE_THRESHOLD }) => {
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const isLong = item.achievements.length > EXPERIENCE_COLLAPSE_THRESHOLD;
+  const isLong = item.achievements.length > collapseThreshold;
   const visibleAchievements =
     expanded || !isLong
       ? item.achievements
-      : item.achievements.slice(0, EXPERIENCE_COLLAPSE_THRESHOLD);
+      : item.achievements.slice(0, collapseThreshold);
   const isCoreFit = item.id === "ecommerce-assistant";
   const isPivot = item.id === "career-break";
   const isHighlighted = isCoreFit || isPivot;
@@ -379,10 +425,10 @@ const ExperienceItem: React.FC<{
                 : "border border-neutral-100 dark:border-neutral-800"
             }`}
           >
-            <div className="flex items-start justify-between gap-4 mb-1">
-              <h3 className="text-xl font-bold dark:text-white">{item.role}</h3>
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-1">
+              <h3 className="text-xl font-bold dark:text-white min-w-0 flex-1">{item.role}</h3>
               {isHighlighted && (
-                <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800/50">
+                <span className="shrink-0 self-start whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800/50">
                   {isCoreFit ? "Current Role" : "Career Pivot"}
                 </span>
               )}
@@ -422,7 +468,7 @@ const ExperienceItem: React.FC<{
               >
                 {expanded
                   ? "Show less"
-                  : `Show ${item.achievements.length - EXPERIENCE_COLLAPSE_THRESHOLD} more`}
+                  : `Show ${item.achievements.length - collapseThreshold} more`}
               </button>
             )}
           </div>
@@ -506,26 +552,6 @@ const App: React.FC = () => {
         <main>
           <Hero />
 
-          {/* Summary Stats / Identity */}
-          <section className="py-16 md:py-20 bg-neutral-900 dark:bg-neutral-900 border-y border-neutral-800 text-white">
-            <div className="max-w-6xl mx-auto px-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-center max-w-2xl mx-auto">
-                <div>
-                  <div className="text-4xl font-bold mb-2">15+</div>
-                  <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">
-                    Years Experience
-                  </div>
-                </div>
-                <div>
-                  <div className="text-4xl font-bold mb-2">25%</div>
-                  <div className="text-neutral-400 text-sm uppercase tracking-widest font-medium">
-                    Efficiency Boost
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
           {/* Experience Section */}
           <section
             id="experience"
@@ -551,11 +577,15 @@ const App: React.FC = () => {
               </div>
 
               <div className="relative mt-20">
-                {EXPERIENCE.map((exp, idx) => (
+                {EXPERIENCE.map((exp) => (
                   <ExperienceItem
                     key={exp.id}
                     item={exp}
-                    defaultExpanded={idx === 0}
+                    collapseThreshold={
+                      LEGACY_ROLE_IDS.has(exp.id)
+                        ? LEGACY_ROLE_COLLAPSE_THRESHOLD
+                        : EXPERIENCE_COLLAPSE_THRESHOLD
+                    }
                   />
                 ))}
               </div>

@@ -24,7 +24,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Sep 2023 – Apr 2025",
     focusArea: "Technical Upskilling",
     description:
-      "Moved to Canada to strengthen technical skills and start a programming career; graduated from Conestoga College's Computer Programming program in April 2025.",
+      "Moved to Canada to strengthen technical skills and start a programming career; graduated from Conestoga College's Computer Programming program in April 2025, then spent the following months in a focused technical job search before joining Best Access Doors in February 2026.",
     achievements: [
       "Completed a Diploma in Computer Programming at Conestoga College, gaining hands-on experience with SDLC and Agile methodologies, effectively simulating Product Owner and Scrum Master roles in academic projects.",
       "Deepened expertise in C#, Python, Java, JavaScript, and SQL for data support and technical analysis.",

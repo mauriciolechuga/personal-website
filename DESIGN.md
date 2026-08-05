@@ -88,10 +88,10 @@ Every element reads like a well-run daily standup: crisp, scannable, and traceab
 This is explicitly not a resume-template look. No stock gradients, no generic "SaaS landing page" hero art, no icon soup. The credibility comes from typographic confidence (IBM Plex Sans at real weight contrast — a face with enterprise/engineering pedigree, not another AI-slop default), real content density (achievements, not vague blurbs), and precise, repeatable component geometry — not from visual flourish.
 
 **Key Characteristics:**
-- Confident Blue used as a signal color only — status, links, active timeline markers — never as a background fill for large areas outside two intentional full-bleed moments (stats band, contact CTA).
+- Confident Blue used as a signal color only — status, links, active timeline markers — never as a background fill for large areas outside one intentional full-bleed moment (the contact CTA).
 - Firm black/white primary actions; blue is reserved for secondary signals.
 - Consistently rounded geometry (never sharp corners) but restrained: rounded, not soft-blobby.
-- Full-bleed dark and blue sections punctuate an otherwise neutral, paper-toned page to create rhythm without shadows.
+- A full-bleed blue section punctuates an otherwise neutral, paper-toned page to create rhythm without shadows.
 
 ## Colors
 
@@ -108,7 +108,7 @@ A near-monochrome neutral base (paper/ink) with one restrained accent; color is 
 - **Text Secondary** (`#737373` light / `#a3a3a3` dark): descriptions, metadata, dates, and supporting copy that should recede behind headings.
 
 ### Named Rules
-**The Signal Rule.** Confident Blue appears on status indicators, links, and small accents — never as a large decorative background outside the two deliberate full-bleed exceptions (the dark stats band and the blue contact CTA). If blue is covering more than a small icon, badge, or line of text, it's being misused.
+**The Signal Rule.** Confident Blue appears on status indicators, links, and small accents — never as a large decorative background outside the one deliberate full-bleed exception (the blue contact CTA). If blue is covering more than a small icon, badge, or line of text, it's being misused.
 
 ## Typography
 
@@ -139,7 +139,7 @@ The Education→Contact seam is a deliberate exception to the standard `py-20 md
 
 ## Elevation & Depth
 
-Depth is ambient and restrained, not structural. Cards sit at `shadow-sm` at rest and lift only slightly to `shadow-md`/`shadow-lg` on hover — a response to interaction, not a baseline visual layer. The page does not lean on shadow for its sense of depth at all: the real depth cues are the two full-bleed color-block sections (the dark stats band, the blue contact CTA) that break out of the neutral page background entirely, plus soft `blur-3xl` decorative circles inside the contact CTA for atmosphere.
+Depth is ambient and restrained, not structural. Cards sit at `shadow-sm` at rest and lift only slightly to `shadow-md`/`shadow-lg` on hover — a response to interaction, not a baseline visual layer. The page does not lean on shadow for its sense of depth at all: the real depth cue is the blue contact CTA's full-bleed color-block section, which breaks out of the neutral page background entirely, plus soft `blur-3xl` decorative circles inside it for atmosphere.
 
 ### Shadow Vocabulary
 - **Resting** (`shadow-sm`): default state for all cards (experience, skills, education).
@@ -169,7 +169,7 @@ Corners are consistently rounded and moderately generous, never sharp, but stop 
 - **Internal Padding:** generous — `p-8` (32px) standard, up to `p-12`/`p-24` for the hero-scale contact CTA.
 
 ### Navigation
-- Fixed, full-width, glassmorphic (`backdrop-filter: blur(12px)` over a translucent white/near-black fill) so page content is visible but softened underneath. Hairline bottom border. Link style is plain text at `font-medium`, going full-contrast black/white on hover with no underline. Mobile collapses to a slide-down panel with larger touch-friendly link rows (`py-2.5`, ≥44px tap height) and a close (X) toggle. The mobile panel auto-dismisses on scroll and on a tap outside it — a `bg-black/40` scrim sits behind the panel, fading in/out with it, dimming page content without hiding it — it never gets left stuck open over content.
+- Fixed, full-width, glassmorphic (`backdrop-filter: blur(12px)` over a translucent white/near-black fill) so page content is visible but softened underneath. Hairline bottom border. Link style is plain text at `font-medium`, going full-contrast black/white on hover with no underline. The section currently in view (tracked via `IntersectionObserver`) gets the same full-contrast text plus a 2px Confident Blue underline (`aria-current="location"`) — the one place an underline is used, reserved for live status rather than decoration. Mobile collapses to a slide-down panel with larger touch-friendly link rows (`py-2.5`, ≥44px tap height) and a close (X) toggle. The mobile top bar carries the same one-tap actions as desktop's persistent nav — email and resume download — plus the theme toggle, so contact is never behind an extra tap on either breakpoint. The mobile panel auto-dismisses on scroll and on a tap outside it — a `bg-black/40` scrim sits behind the panel, fading in/out with it, dimming page content without hiding it — it never gets left stuck open over content. The scrim renders via a portal to `document.body` rather than as a nav child: the nav's own `backdrop-filter` creates a containing block that would otherwise clip a `position: fixed` descendant to the nav's own height instead of the viewport.
 
 ### Status Badge (signature component)
 The small pill badge ("Employed in Waterloo, ON — open to digital product & e-commerce roles") pairs a live-feeling animated ping dot (`animate-ping` ring behind a solid dot) with Confident Blue-tinted text on a pale blue background (`bg-blue-50`/`blue-900/30`) and a matching hairline border. This is the one place motion loops continuously — deliberately, to read as "live status," not decoration.
@@ -180,7 +180,7 @@ When one card in a group is the evidence for a claim the copy is making, it gets
 **The Reused Differentiator Rule.** When something needs to say "this one matters, and here's specifically why," reuse this accent-border-plus-tinted-pill pattern rather than inventing a second way to say the same thing. Three independent instances (Skills' Core Strength, Experience's Current Role, Experience's Career Pivot) already share it — the next one should too.
 
 ### Text Toggle
-A no-chrome "Show N more" / "Show less" control for progressively disclosing long lists (Experience achievement bullets beyond the first 3). Styled as plain `text-sm font-semibold` Confident Blue text, no border or background — it reads as a link-level action, not a button, since the surrounding card already supplies enough visual weight.
+A no-chrome "Show N more" / "Show less" control for progressively disclosing long lists (Experience achievement bullets beyond the first 3). Styled as plain `text-sm font-semibold` Confident Blue text, no border or background — it reads as a link-level action, not a button, since the surrounding card already supplies enough visual weight. Every Experience card collapses by the same device — no card gets a default-expanded exception. Most collapse at 3 bullets; the three earlier, off-positioning social-strategist roles (pre-2021, not the digital-product/e-commerce focus) collapse tighter at 2 — less initial depth to skim past, using the identical card/toggle, not a different treatment.
 
 ### Focus States
 Every interactive element (nav links, footer links, buttons, icon links, the Text Toggle) carries an explicit `focus:ring-2 focus:ring-blue-400 focus:ring-offset-2` treatment rather than relying on the browser default outline. This matters most in dark mode, where a default outline can compute to near-black-on-near-black and become effectively invisible against the page's near-black ground.
@@ -192,12 +192,12 @@ Every interactive element (nav links, footer links, buttons, icon links, the Tex
 - **Do** use full weight/size jumps between hierarchy levels (400→700) rather than subtle half-steps.
 - **Do** reserve shadow increases for hover states only — never raise a card's resting shadow.
 - **Do** keep corner radii generous and consistent (24px+ on cards, pill/24px on buttons) — never introduce a sharp 0-4px corner.
-- **Do** let the two full-bleed color-block sections (dark stats band, blue contact CTA) be the depth statement; don't add shadow to compensate elsewhere.
+- **Do** let the blue contact CTA's full-bleed color-block section be the depth statement; don't add shadow to compensate elsewhere.
 - **Do** reuse the Differentiator Badge (accent border + tinted pill) whenever something needs to signal "this one matters most" — don't invent a second device for the same job.
 - **Do** give every interactive element an explicit `focus:ring-2 focus:ring-blue-400 focus:ring-offset-2` — the default browser outline isn't reliable across all of this system's surface colors.
 
 ### Don't:
-- **Don't** use blue as a large background fill outside the two intentional full-bleed sections.
+- **Don't** use blue as a large background fill outside that one intentional full-bleed section.
 - **Don't** introduce stock gradients, generic hero illustrations, or icon-soup decoration — the anti-reference is generic template resume sites, and any addition that reads like a Canva resume builder is a regression.
 - **Don't** add bounce, scale-pop, or looping motion to interactive elements; entrance motion is a single fade-up, hover feedback is a color/shadow shift only.
 - **Don't** invent or embellish achievement metrics or employer facts when touching card content — this is a factual CV, not marketing copy.
