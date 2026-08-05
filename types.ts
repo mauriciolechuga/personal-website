@@ -6,6 +6,7 @@ export interface ExperienceItem {
   period: string;
   description: string;
   achievements: string[];
+  focusArea: string;
 }
 
 export interface SkillCategory {
@@ -18,6 +19,5 @@ export interface Education {
   school: string;
   location: string;
   period: string;
-  // gpa: string;
 }
 
